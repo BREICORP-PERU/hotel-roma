@@ -12,13 +12,13 @@ window.roma_config = Object.freeze({
     matrimonial: 'matrimonial',
     doble: 'doble'
   },
-  // Imágenes conceptuales temporales; reemplazar por fotografías reales autorizadas.
+  // Fotografías reales autorizadas y recursos conceptuales pendientes de reemplazo.
   photos: {
-    hero: { src: 'assets/images/temporary/hero-hospedaje.webp', alt: 'Habitación hotelera conceptual con cama matrimonial y luz cálida', conceptual: true },
-    simple: { src: 'assets/images/temporary/habitacion-simple.webp', alt: 'Habitación individual conceptual con cama sencilla', conceptual: true },
-    matrimonial: { src: 'assets/images/temporary/habitacion-matrimonial.webp', alt: 'Habitación matrimonial conceptual con cama amplia', conceptual: true },
-    doble: { src: 'assets/images/temporary/habitacion-doble.webp', alt: 'Habitación doble conceptual con dos camas individuales', conceptual: true },
-    terraza: { src: 'assets/images/temporary/terraza.webp', alt: 'Terraza hotelera conceptual con sillas y vegetación', conceptual: true },
-    naturaleza: { src: 'assets/images/temporary/naturaleza-aguaytia.webp', alt: 'Paisaje ilustrativo de cascada y selva tropical', conceptual: true }
+    hero: { src: 'assets/images/img/ambiente-horizontal.webp', alt: 'Habitación real de Hotel Roma en Aguaytía, con cama y mobiliario de madera', conceptual: false },
+    simple: { src: 'assets/images/img/simple.webp', alt: 'Habitación de Hotel Roma en Aguaytía, con cama, televisor y ventilador', conceptual: false },
+    matrimonial: { src: 'assets/images/img/ambiente-vertical.webp', alt: 'Habitación matrimonial real de Hotel Roma en Aguaytía', conceptual: false },
+    doble: { src: 'assets/images/temporary/habitacion-doble.webp', alt: 'Habitación doble con dos camas individuales', conceptual: true },
+    terraza: { src: 'assets/images/img/terraza.webp', alt: 'Área común y pasillo de Hotel Roma en Aguaytía, con plantas y mesa de futbolín', conceptual: false },
+    naturaleza: { src: 'assets/images/temporary/naturaleza-aguaytia.webp', alt: 'Paisaje de cascada y selva tropical', conceptual: true }
   }
 });

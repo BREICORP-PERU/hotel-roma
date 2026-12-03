@@ -86,7 +86,7 @@ function update_header() { header.classList.toggle('is-scrolled', window.scrollY
 window.addEventListener('scroll', update_header, { passive: true });
 update_header();
 
-// Las imágenes conceptuales se identifican en cada espacio y en el visor.
+// Las fotografías se muestran sin etiquetas superpuestas.
 const gallery_items = [];
 const lightbox = document.querySelector('#lightbox');
 const lightbox_image = lightbox.querySelector('img');
@@ -99,7 +99,7 @@ function show_photo(index) {
   const item = gallery_items[gallery_index];
   lightbox_image.src = item.src;
   lightbox_image.alt = item.label;
-  lightbox_caption.textContent = item.conceptual ? `${item.label} · Imagen conceptual` : item.label;
+  lightbox_caption.textContent = item.label;
 }
 function open_photo(index) {
   previous_focus = document.activeElement;
@@ -118,19 +118,13 @@ document.querySelectorAll('[data-photo]').forEach(slot => {
   image.decoding = 'async';
   if (slot.closest('.hero')) image.fetchPriority = 'high';
   if (slot.classList.contains('gallery-item')) {
-    gallery_items.push({ slot, src: photo.src, label: photo.alt, conceptual: photo.conceptual });
+    gallery_items.push({ slot, src: photo.src, label: photo.alt });
     gallery_items.sort((a, b) => a.slot.compareDocumentPosition(b.slot) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   }
   image.onload = () => {
     slot.classList.add('has-photo');
     slot.removeAttribute('role');
     slot.removeAttribute('aria-label');
-    if (photo.conceptual) {
-      const note = document.createElement('span');
-      note.className = 'photo-disclaimer';
-      note.textContent = key === 'naturaleza' ? 'Imagen ilustrativa' : 'Imagen conceptual';
-      slot.append(note);
-    }
     if (slot.classList.contains('gallery-item')) {
       slot.classList.add('is-ready');
       slot.setAttribute('role', 'button');
